@@ -38,6 +38,9 @@ endif()
 
 if(WIN32)
     target_link_libraries(Qt-fighting-games PRIVATE winmm)
+    # 可执行文件/任务栏图标（标题栏图标由 main.cpp 的 setWindowIcon 提供）
+    enable_language(RC)
+    target_sources(Qt-fighting-games PRIVATE res/app_icon.rc)
 endif()
 
 qt_add_resources(Qt-fighting-games "app_resources"
@@ -48,6 +51,7 @@ qt_add_resources(Qt-fighting-games "app_resources"
         res/p2_ldle.png res/p2_walk.png res/p2_jump.png
         res/p2_attack1.png res/p2_attack2.png res/p2_hurt.png
         res/p1_guard.png res/p2_guard.png res/lunge_poses.png res/ninja_poses.png res/wind_poses.png
+        res/app_icon.png
         audio/hit.wav audio/jump.wav audio/ko.wav audio/block.wav audio/parry.wav
         audio/music/menu.ogg audio/music/moonlit.ogg audio/music/bamboo.ogg audio/music/canyon.ogg
 )
